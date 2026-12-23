@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ThinkPilot - AI Task Agent | Shainat Solutions</title>
+<meta name="description" content="A real task-executing AI agent demo that runs 100% in your browser. Summarise text, extract keywords, draft emails and build checklists - no data leaves your device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <img class="brand-logo" src="assets/images/logo.png" alt="Shainat Solutions logo">
+      <span class="brand-text">Think<span>Pilot</span></span>
+    </div>
+    <a class="topbar-cta" href="https://shainat-solutions.netlify.app" target="_blank" rel="noopener noreferrer">Get your own AI agent</a>
+  </div>
+</header>
+
+<main class="page">
+  <div class="console-layout">
+
+    <!-- Left rail: workspace photo + tool index -->
+    <aside class="rail">
+      <figure class="rail-photo reveal">
+        <img src="assets/images/hero.jpg" alt="A person planning at a wooden desk with a notebook and laptop in warm light">
+        <figcaption>Where ThinkPilot works: your desk, your tools, your data.</figcaption>
+      </figure>
+
+      <div class="tools-card rv" aria-label="Tools in this demo">
+        <h2><span class="mono-label">INDEX</span>Tools inside this agent</h2>
+        <ul class="tools-list">
+          <li><strong><span class="tool-key">summarise</span>Summariser</strong><span>Extractive summary + key points from any text</span></li>
+          <li><strong><span class="tool-key">keywords</span>Keyword extractor</strong><span>Top keywords &amp; phrases with counts</span></li>
+          <li><strong><span class="tool-key">draft</span>Email drafter</strong><span>Subject, greeting &amp; body in your chosen tone</span></li>
+          <li><strong><span class="tool-key">plan</span>Checklist builder</strong><span>Tickable steps with live progress</span></li>
+          <li><strong><span class="tool-key">ask</span>Shainat Q&amp;A</strong><span>Answers only from verified Shainat facts</span></li>
+        </ul>
+        <div class="tools-note">Every tool runs in vanilla JavaScript on this page. No network calls are made for the agent’s work.</div>
+      </div>
+    </aside>
+
+    <!-- Main column: intro + console + how it works -->
+    <div class="main-col">
+      <section class="hero reveal">
+        <div class="hero-top">
+          <div class="hero-text">
+            <div class="privacy-badge" role="note">
+              <span class="badge-dot" aria-hidden="true"></span>
+              Runs 100% in your browser - no data leaves your device.
+            </div>
+            <p class="hero-eyebrow">THINKPILOT - AI TASK AGENT BY SHAINAT SOLUTIONS</p>
+            <h1>Give it a goal.<br>Watch it plan &amp; execute.</h1>
+            <p class="subline">Real AI agents built by Shainat Solutions connect to your WhatsApp, inbox and tools. This console shows the idea live: give it a task, it shows a plan, then executes real tools step by step right here in your browser.</p>
+          </div>
+          <figure class="hero-photo">
+            <img src="assets/images/flatlay.jpg" alt="Top view of a tidy workspace: laptop, notebook, phone and pen arranged on a warm wooden desk">
+            <figcaption>Your desk, seen from above - the agent works with what is already on it.</figcaption>
+          </figure>
+        </div>
+        <p class="honest-note">Honest demo: this is not cloud AI or an LLM. It is a scripted agent running real on-device tools - summariser, keyword extractor, email drafter and checklist builder - on whatever you type.</p>
+      </section>
+
+      <section class="console-wrap reveal rv" aria-label="ThinkPilot agent console">
+        <div class="chat-panel rv">
+          <div class="chat-header">
+            <div class="agent-avatar" aria-hidden="true">S</div>
+            <div class="agent-meta">
+              <div class="agent-name">ThinkPilot</div>
+              <div class="agent-status"><span class="status-dot" aria-hidden="true"></span> Online · Demo mode · Runs locally</div>
+            </div>
+            <div class="header-badge">AGENT CONSOLE</div>
+          </div>
+
+          <div id="messages" class="messages" aria-live="polite" aria-label="Conversation and execution trace"></div>
+
+          <div id="chips" class="chips" aria-label="Suggestions"></div>
+
+          <form id="chatForm" class="chat-form" autocomplete="off">
+            <label class="sr-only" for="chatInput">Type a task or message</label>
+            <input id="chatInput" type="text" placeholder="Give me a task - e.g. paste a paragraph, or say ‘draft an email…’" maxlength="12000">
+            <button id="sendBtn" type="submit">Run →</button>
+          </form>
+          <p class="input-hint">Try pasting a long paragraph directly - the agent will detect it and summarise it. Or tap a suggestion above.</p>
+        </div>
+      </section>
+
+      <section class="features reveal rv" aria-label="How the agent works">
+        <div class="feature-card rv">
+          <div class="feature-step">01</div>
+          <div>
+            <h2>Plan first</h2>
+            <p>The agent shows a numbered plan before it starts, so you can see exactly what it will do.</p>
+          </div>
+        </div>
+        <div class="feature-card rv">
+          <div class="feature-step">02</div>
+          <div>
+            <h2>Execute step by step</h2>
+            <p>Each tool runs in sequence with a live trace - spinner, then a check and a brief result note.</p>
+          </div>
+        </div>
+        <div class="feature-card rv">
+          <div class="feature-step">03</div>
+          <div>
+            <h2>Real results</h2>
+            <p>Summaries, keywords, emails and checklists are generated from your actual input, not canned replies.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="footer reveal rv">
+  <p>Powered by <strong>Shainat Solutions</strong></p>
+  <a class="footer-cta" href="https://shainat-solutions.netlify.app" target="_blank" rel="noopener noreferrer">Get your own AI agent →</a>
+  <p class="footer-small">Business Websites &amp; Landing Pages · E-Commerce Stores · WhatsApp Chatbots · Business Automation · AI Agents · Graphic Designing</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
